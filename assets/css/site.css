@@ -225,10 +225,10 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 1.55
 
 /* ---------- Research routes ---------- */
 .route {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
   gap: clamp(20px, 3.5vw, 48px); align-items: center; margin-top: clamp(28px, 4vw, 44px);
 }
-.route:nth-of-type(even) { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); } /* alternate sides for rhythm */
+.route:nth-of-type(even) { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } /* alternate sides for rhythm */
 /* a section that opens with a route: its heading sits in the text column, centered against the figure */
 .section > .route:first-child { margin-top: 0; }
 .route-text > h2 { margin-bottom: clamp(14px, 2vw, 20px); }
@@ -252,7 +252,10 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 1.55
 .verdict .i { width: 16px; height: 16px; }
 .verdict.is-right .i { color: var(--good); }
 .verdict.is-wrong .i { color: var(--bad); }
-.demo .btn-small { margin-top: 14px; }
+/* the run button sits top-right, beside the first step, so it adds no height */
+.fig-body.demo:not(.edit):not(.pr) { position: relative; }
+.demo-btn, .tta-btn { position: absolute; top: clamp(12px, 3.6cqi, 18px); right: clamp(12px, 3.6cqi, 18px); }
+.demo:not(.edit):not(.pr) .step:first-child .step-t { padding-right: 130px; } /* room for the button */
 .stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: var(--paper); }
 .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage-tag { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 9px; border-radius: 999px; font: 600 0.875rem/1.3 var(--sans); color: #fff; background: rgba(0, 0, 0, 0.6); transition: background 0.15s; }
@@ -272,7 +275,7 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 1.55
 .case-q { margin-bottom: 4px; font-size: 0.96rem; color: var(--ink); }
 
 /* Fig. 1: practice problems (SIMIT) */
-.practice { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.practice { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .practice-item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
 .practice-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; filter: blur(6px) grayscale(1); opacity: 0.3; transition: filter 0.6s ease, opacity 0.6s ease; }
 .practice-item.has-img img { filter: none; opacity: 1; }
@@ -283,7 +286,7 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 1.55
 .practice-a::before { content: "Answer: "; font-weight: 500; color: var(--ink-3); }
 
 /* Fig. 2: look again (TTAug) */
-.tta-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; width: min(100%, 300px); aspect-ratio: 10 / 7; }
+.tta-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; width: 100%; aspect-ratio: 40 / 7; }
 .tta-tile {
   background-size: 400% 400%; background-color: var(--rule-strong); border-radius: 3px; cursor: pointer;
   opacity: 0.25; transform: scale(0.88); transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.15s;
@@ -292,7 +295,7 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 1.55
 .tta.is-near .tta-tile { background-image: url("../img/ttaug-views.webp"); }
 .tta.is-many .tta-tile { opacity: 1; transform: none; }
 .tta-tile.is-hot { box-shadow: 0 0 0 2px var(--accent); position: relative; z-index: 1; }
-.tta-hint { margin-top: 6px; height: 3.9rem; overflow: hidden; font-size: 0.9375rem; line-height: 1.3rem; color: var(--ink-3); } /* fixed 3-line box: hovering never resizes the figure */
+.tta-hint { margin-top: 6px; height: 2.6rem; overflow: hidden; font-size: 0.9375rem; line-height: 1.3rem; color: var(--ink-3); } /* fixed 3-line box: hovering never resizes the figure */
 .tta-qtag { font-weight: 600; color: var(--ink-2); }
 .tta-qtext.is-aug { font-family: var(--mono); font-size: 0.875rem; color: var(--accent); }
 
@@ -305,9 +308,11 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.85rem, 1.55
    the POEM photo grows to fill the space */
 .fig-body.edit { display: grid; grid-template-rows: auto 1fr; }
 .edit .tabs { grid-row: 1; grid-column: 1; justify-self: start; }
-.edit-panel { grid-row: 2; grid-column: 1; display: flex; flex-direction: column; min-width: 0; }
-.edit-panel[hidden] { display: flex; visibility: hidden; }
-.edit-stage { flex: 1 1 auto; aspect-ratio: auto; min-height: 220px; }
+.edit-panel { grid-row: 2; grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: stretch; min-width: 0; }
+.edit-side { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.edit-side .demo-q { display: grid; justify-items: start; gap: 8px; margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.edit-panel[hidden] { display: grid; visibility: hidden; }
+.edit-stage { aspect-ratio: auto; min-height: 190px; }
 button.stage { display: block; width: 100%; padding: 0; border: 0; font: inherit; color: inherit; text-align: left; }
 .edit-stage { cursor: pointer; }
 .edit-stage:hover .stage-tag, .edit-stage:focus-visible .stage-tag { background: var(--accent); }
@@ -320,7 +325,8 @@ button.stage { display: block; width: 100%; padding: 0; border: 0; font: inherit
 .sun-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #f5b301; border: 3px solid #fff3c4; box-shadow: 0 0 0 5px rgba(245, 179, 1, 0.28), 0 1px 3px rgba(0, 0, 0, 0.3); cursor: grab; }
 .sun-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #f5b301; border: 3px solid #fff3c4; box-shadow: 0 0 0 5px rgba(245, 179, 1, 0.28); cursor: grab; }
 .sun-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 999px; }
-.relight-target { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 10px; }
+.relight-target { display: grid; gap: 8px; }
+.relight-stage { order: 2; aspect-ratio: auto; }
 .relight-env { position: relative; aspect-ratio: 295 / 144; overflow: hidden; border-radius: 8px; background: var(--paper); }
 .relight-env img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .relight-target p { display: grid; gap: 6px; justify-items: start; font-size: 0.9375rem; line-height: 1.35; color: var(--ink-2); }
@@ -341,6 +347,17 @@ button.stage { display: block; width: 100%; padding: 0; border: 0; font: inherit
 .pr-step b { color: var(--ink); font-weight: 600; display: inline-block; min-width: 3ch; }
 .pr-range { flex: 1; min-width: 0; accent-color: var(--chart); }
 @container (max-width: 360px) { .pr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* narrow figures (phones): stack the wide layouts again */
+@container (max-width: 440px) {
+  .practice { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tta-grid { grid-template-columns: repeat(4, 1fr); width: min(100%, 300px); aspect-ratio: 10 / 7; }
+  .tta-hint { height: 3.9rem; }
+}
+@container (max-width: 500px) {
+  .edit-panel { grid-template-columns: minmax(0, 1fr); }
+  .edit-stage { min-height: 220px; }
+  .relight-stage { order: 0; aspect-ratio: 295 / 204; }
+}
 
 /* ---------- Publications ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }

@@ -501,7 +501,9 @@
               <button class="tab" type="button" role="tab" id="tab-light" aria-controls="panel-light" aria-selected="false" tabindex="-1">Relighting</button>
             </div>
             <div class="edit-panel" id="panel-move" role="tabpanel" aria-labelledby="tab-move">
-              <p class="demo-q"><span class="q-tag">Instruction</span>Move the lantern to the left by 120 px.</p>
+              <div class="edit-side">
+                <p class="demo-q"><span class="q-tag">Instruction</span>Move the lantern to the left by 120 px.</p>
+              </div>
               <button class="stage edit-stage" type="button" aria-pressed="false" aria-labelledby="edit-tag">
                 <img class="edit-before" src="assets/img/poem-before.webp" width="420" height="420" loading="lazy" decoding="async" alt="A lantern in the middle of a forest path at dusk">
                 <img class="edit-after" src="assets/img/poem-after.webp" width="420" height="420" loading="lazy" decoding="async" alt="The scene after the edit, with the lantern moved to the left">
@@ -509,13 +511,15 @@
               </button>
             </div>
             <div class="edit-panel" id="panel-light" role="tabpanel" aria-labelledby="tab-light" hidden>
-              <div class="relight-target">
-                <div class="relight-env" aria-hidden="true"></div>
-                <p><span class="q-tag">Target light</span><span class="relight-envlabel">HDR environment map captured at 11:35</span></p>
+              <div class="edit-side">
+                <div class="relight-target">
+                  <div class="relight-env" aria-hidden="true"></div>
+                  <p><span class="q-tag">Target light</span><span class="relight-envlabel">HDR environment map captured at 11:35</span></p>
+                </div>
+                <input class="sun-range" type="range" min="0" max="4" step="0.01" value="0" aria-label="Target lighting: time of day">
+                <div class="relight-ticks" aria-hidden="true"><span>11:35</span><span>12:40</span><span>15:00</span><span>16:06</span><span>17:15</span></div>
               </div>
               <div class="stage relight-stage"><span class="stage-tag">Real photo · 11:35</span></div>
-              <input class="sun-range" type="range" min="0" max="4" step="0.01" value="0" aria-label="Target lighting: time of day">
-              <div class="relight-ticks" aria-hidden="true"><span>11:35</span><span>12:40</span><span>15:00</span><span>16:06</span><span>17:15</span></div>
             </div>
           </div>
           <figcaption><span class="fig-no">Fig. 3</span> <b>Two kinds of edits.</b> A real POEM result, edited from a text instruction. In WildLight the target is lighting, given as an HDR environment map captured with each real photo, so relit images can be scored against the real one. Click the photo, or drag the sun.</figcaption>
