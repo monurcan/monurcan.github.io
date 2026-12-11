@@ -180,7 +180,7 @@
   /* ============================================================================
      Fig. 2: look again (the real ChartQA example from the TTAug project page).
      1. The original input gives "France". 2. 15 altered versions (plus the
-     original). 3. Averaging the next-word probabilities over all 16 gives "Germany".
+     original). 3. Averaging the next-word logits over all 16 gives "Germany".
      ========================================================================== */
   (function lookAgain() {
     var fig = $('#fig-2');
