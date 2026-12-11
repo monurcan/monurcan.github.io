@@ -88,7 +88,8 @@
   (function thumbs() {
     // Figures with several frames cycle through them while the card is hovered (frames load on first hover)
     $$('.pub-media[data-frames]').forEach(function (box) {
-      var rest = $('img', box), frames = null, i = 0, timer = null;
+      var rest = $('img', box), frames = null, i = 0, timer = null, z = 1, settle = null;
+      var FADE_MS = 400; // a little longer than the CSS opacity transition
       function build() {
         if (frames) return;
         frames = [rest];
@@ -100,8 +101,21 @@
         });
         box.classList.add('is-ready');
         rest.classList.add('is-active');
+        rest.style.zIndex = z;
       }
-      function show(k) { frames[i].classList.remove('is-active'); i = k; frames[i].classList.add('is-active'); }
+      // No white flash: the incoming frame fades in ON TOP of the outgoing one, which stays fully
+      // opaque underneath; only once the fade is done are the frames below it hidden.
+      function show(k) {
+        var im = frames[k];
+        if (k === i || !im.complete || !im.naturalWidth) return; // not loaded yet: keep the current frame
+        im.style.zIndex = ++z;
+        im.classList.add('is-active');
+        i = k;
+        clearTimeout(settle);
+        settle = setTimeout(function () {
+          frames.forEach(function (f, j) { if (j !== i) f.classList.remove('is-active'); });
+        }, FADE_MS);
+      }
       function next() { show((i + 1) % frames.length); }
       function play() { build(); if (timer || reduceMotion) return; next(); timer = setInterval(next, 800); }
       function stop() { clearInterval(timer); timer = null; if (frames) show(0); }
