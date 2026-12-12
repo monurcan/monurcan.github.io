@@ -319,11 +319,16 @@ button.stage { display: block; width: 100%; padding: 0; border: 0; font: inherit
 .edit-stage img { transition: opacity 0.5s ease; }
 .edit-after { opacity: 0; }
 .edit-stage.is-after .edit-after { opacity: 1; }
-.sun-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 10px 0 2px; background: transparent; cursor: pointer; }
+.sun-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 8px 0 2px; background: transparent; cursor: pointer; }
 .sun-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #8ec5ff, #ffd36b 55%, #ff8a3d); }
 .sun-range::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #8ec5ff, #ffd36b 55%, #ff8a3d); }
-.sun-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #f5b301; border: 3px solid #fff3c4; box-shadow: 0 0 0 5px rgba(245, 179, 1, 0.28), 0 1px 3px rgba(0, 0, 0, 0.3); cursor: grab; }
-.sun-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #f5b301; border: 3px solid #fff3c4; box-shadow: 0 0 0 5px rgba(245, 179, 1, 0.28); cursor: grab; }
+/* the handle is a small sun: a disc with eight short rays */
+.sun-range::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -13px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23f5b301' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 2.5v3.5M16 26v3.5M2.5 16h3.5M26 16h3.5M6.45 6.45l2.5 2.5M23.05 23.05l2.5 2.5M6.45 25.55l2.5-2.5M23.05 8.95l2.5-2.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23f5b301' stroke='%23fff3c4' stroke-width='1.5'/%3E%3C/svg%3E") center / 100% no-repeat; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); cursor: grab; transition: transform 0.2s ease; }
+.sun-range::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23f5b301' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 2.5v3.5M16 26v3.5M2.5 16h3.5M26 16h3.5M6.45 6.45l2.5 2.5M23.05 23.05l2.5 2.5M6.45 25.55l2.5-2.5M23.05 8.95l2.5-2.5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23f5b301' stroke='%23fff3c4' stroke-width='1.5'/%3E%3C/svg%3E") center / 100% no-repeat; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); cursor: grab; transition: transform 0.2s ease; }
+.sun-range:hover::-webkit-slider-thumb { transform: rotate(22.5deg) scale(1.08); }
+.sun-range:hover::-moz-range-thumb { transform: rotate(22.5deg) scale(1.08); }
+.sun-range:active::-webkit-slider-thumb { cursor: grabbing; }
+.sun-range:active::-moz-range-thumb { cursor: grabbing; }
 .sun-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 999px; }
 .relight-target { display: grid; gap: 8px; }
 .relight-stage { order: 2; aspect-ratio: auto; }
