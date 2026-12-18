@@ -333,7 +333,8 @@
      Noise-free simulation on a 64×64 grayscale version of my photo, zero-padded
      2x. The solver sees only |FFT|; three runs from random starts. The "fit
      error" uses the measurement only, so it cannot tell the photo from its
-     upside-down twin. Runs in a Web Worker.
+     upside-down twin; for display only, each frame is shown in whichever
+     orientation is closer to the true photo. Runs in a Web Worker.
      ========================================================================== */
 
   // Classical Fourier phase retrieval (Fienup's HIO, then a few error-reduction steps), several runs.
@@ -396,9 +397,18 @@
 
     function snapshot(t) {
       var out = runs.map(function (run) {
-        var d = new Uint8ClampedArray(n * n * 4);
-        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
-          var v = Math.max(0, Math.min(1, run.x[y * M + x])) * 255, o = 4 * (y * n + x);
+        var d = new Uint8ClampedArray(n * n * 4), y, x, e0 = 0, e1 = 0, q;
+        // The 180-degree-rotated estimate fits the measurement equally well (the "twin").
+        // Display only: use the ground truth to pick the orientation; the solver never sees it.
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+          q = run.x[y * M + x];
+          e0 += (q - gray[y * n + x]) * (q - gray[y * n + x]);
+          e1 += (q - gray[(n - 1 - y) * n + (n - 1 - x)]) * (q - gray[(n - 1 - y) * n + (n - 1 - x)]);
+        }
+        var flip = e1 < e0;
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+          var src = flip ? (n - 1 - y) * M + (n - 1 - x) : y * M + x;
+          var v = Math.max(0, Math.min(1, run.x[src])) * 255, o = 4 * (y * n + x);
           d[o] = d[o + 1] = d[o + 2] = v; d[o + 3] = 255;
         }
         return { img: d, fit: run.fit };
@@ -444,7 +454,7 @@
     var fig = $('#fig-4');
     if (!fig || !window.Float64Array || !window.ImageData) return;
     var N = 64, ITERS = 300, EVERY = 10, STEP_MS = 90;
-    var SEEDS = [95028, 15838, 118785]; // first visit: one success, one stuck run, one upside-down twin (real outcomes)
+    var SEEDS = [95028, 15838, 118785]; // first visit: real outcomes, including one stuck run and one that found the twin (shown flipped back)
     var mctx = $('.pr-meas', fig).getContext('2d');
     var tiles = $$('.pr-run', fig), ctxs = tiles.map(function (t) { return $('canvas', t).getContext('2d'); });
     var fits = $$('.pr-fit', fig), range = $('.pr-range', fig), itEl = $('.pr-it', fig);
