@@ -454,8 +454,14 @@ button.stage { display: block; width: 100%; padding: 0; border: 0; font: inherit
 }
 @media (max-width: 640px) {
   .tl { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .pub { grid-template-columns: 136px minmax(0, 1fr); gap: 16px; }
-  .pub-media { aspect-ratio: 1; }
+  /* phones: the thumbnail sits beside the venue and title only; authors, TL;DR and links use the full width */
+  .pub { grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 14px; }
+  .pub-body { display: contents; }
+  .pub-media { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 4 / 3; }
+  .pub-venue { grid-column: 2; grid-row: 1; align-self: start; }
+  .pub-title { grid-column: 2; grid-row: 2; align-self: start; margin-top: 8px; }
+  .pub-authors, .pub-tldr, .pub-links { grid-column: 1 / -1; }
+  .pub-authors { margin-top: 12px; }
   .pub-media > img { padding: 3px; }
   .pub-title { font-size: 1.1rem; }
   .pub-tldr { font-size: 0.96rem; }
